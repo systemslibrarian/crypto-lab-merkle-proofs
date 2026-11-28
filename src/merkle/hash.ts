@@ -18,6 +18,10 @@ export const NODE_PREFIX = 0x01;
 
 const HEX = '0123456789abcdef';
 
+export function isSha256Hex(value: string): boolean {
+  return value.length === 64 && /^[0-9a-f]+$/i.test(value);
+}
+
 /** Lowercase hex string of a byte array. */
 export function bytesToHex(bytes: Uint8Array): string {
   let out = '';

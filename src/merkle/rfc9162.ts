@@ -8,7 +8,7 @@
  * verify a REAL log entry byte-for-byte.
  */
 
-import { bytesToHex, hashLeaf, hashNode } from './hash';
+import { bytesToHex, hashLeaf, hashNode, isSha256Hex } from './hash';
 import type { Side } from './types';
 
 /** One recompute step, with the side the verifier DERIVED from the index math. */
@@ -50,7 +50,9 @@ export async function verifyInclusionAtIndex(
     steps,
   });
 
-  if (!Number.isInteger(leafIndex) || leafIndex < 0 || leafIndex >= treeSize) return fail();
+  if (!Number.isSafeInteger(treeSize) || treeSize < 1) return fail();
+  if (!Number.isSafeInteger(leafIndex) || leafIndex < 0 || leafIndex >= treeSize) return fail();
+  if (!isSha256Hex(expectedRootHex) || path.some(sibling => sibling.byteLength !== 32)) return fail();
 
   let r = await hashLeaf(leafInput, true);
   // fn walks the leaf index's bits; sn tracks the last index of the level.

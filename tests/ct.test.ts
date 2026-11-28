@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { bytesToHex, utf8 } from '../src/merkle/hash';
 import { buildTreeFromStrings } from '../src/merkle/tree';
-import { generateProof } from '../src/merkle/proof';
+import { generateProof, verifyProof } from '../src/merkle/proof';
 import { b64ToBytes, verifyInclusionAtIndex } from '../src/merkle/rfc9162';
 import { CT_FIXTURE } from '../src/merkle/ct-fixture';
 
@@ -49,6 +49,34 @@ describe('index-based verification (RFC 9162 §2.1.3.2) agrees with side-flagged
     expect(
       (await verifyInclusionAtIndex(utf8('b'), 1, 4, path.slice(0, 1), tree.root.hashHex)).ok,
     ).toBe(false);
+  });
+});
+
+describe('SHA-256 inclusion input validation', () => {
+  it('requires 32-byte hashes in both proof formats', async () => {
+    const tree = await buildTreeFromStrings(['alpha', 'beta']);
+    const proof = generateProof(tree, 0);
+    const root = tree.root.hashHex.toUpperCase();
+    const sides = (size: number) => [{ ...proof.steps[0], siblingHash: new Uint8Array(size) }];
+    for (const size of [0, 31, 33]) {
+      expect(await verifyProof(proof.leafData, sides(size), root)).toMatchObject({ ok: false, steps: [] });
+      expect(await verifyInclusionAtIndex(proof.leafData, 0, 2, [new Uint8Array(size)], root)).toMatchObject({ ok: false, steps: [] });
+    }
+    for (const malformed of [root.slice(2), root + '00', 'z'.repeat(64)]) {
+      expect(await verifyProof(proof.leafData, proof.steps, malformed)).toMatchObject({ ok: false, steps: [] });
+      expect(await verifyInclusionAtIndex(proof.leafData, 0, 2, [proof.steps[0].siblingHash], malformed)).toMatchObject({ ok: false, steps: [] });
+    }
+    expect((await verifyProof(proof.leafData, proof.steps, root)).ok).toBe(true);
+  });
+
+  it('requires representable integer tree sizes and exhausts the path', async () => {
+    const tree = await buildTreeFromStrings(['alpha', 'beta']);
+    const proof = generateProof(tree, 0);
+    const path = proof.steps.map(step => step.siblingHash);
+    for (const size of [0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
+      expect(await verifyInclusionAtIndex(proof.leafData, 0, size, path, tree.root.hashHex)).toMatchObject({ ok: false, steps: [] });
+    }
+    expect((await verifyInclusionAtIndex(proof.leafData, 0, 2, [...path, ...path], tree.root.hashHex)).ok).toBe(false);
   });
 });
 

@@ -245,7 +245,7 @@
     <!-- 4. Verification -->
     <section class="card" aria-labelledby="s-verify">
       <h2 id="s-verify">4 · Verify a Proof</h2>
-      <p>A verifier recomputes the root from <em>only</em> the leaf and the proof, then checks it against the trusted root. Try tampering — the verdict flips to <strong>REJECTED</strong> the moment anything changes.</p>
+      <p>This explorer checks membership under the selected root using the leaf and the left/right labels in the proof. It does not check a claimed leaf index or establish how recent the root is. The Certificate Transparency example also checks the index against the tree size.</p>
 
       <div class="verify-controls">
         <label for="verify-leaf">Leaf data being claimed</label>

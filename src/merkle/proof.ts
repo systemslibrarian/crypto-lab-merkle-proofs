@@ -9,7 +9,7 @@
  * rest of the tree — and accepts iff the recomputed root equals the trusted root.
  */
 
-import { bytesToHex, hashLeaf, hashNode } from './hash';
+import { bytesToHex, hashLeaf, hashNode, isSha256Hex } from './hash';
 import type {
   MerkleProof,
   MerkleTree,
@@ -79,6 +79,10 @@ export async function verifyProof(
   expectedRootHex: string,
   domainSep = true,
 ): Promise<VerifyResult> {
+  const rootHex = expectedRootHex.toLowerCase();
+  if (!isSha256Hex(rootHex) || steps.some(step => step.siblingHash.byteLength !== 32)) {
+    return { ok: false, computedRootHex: '', expectedRootHex: rootHex, steps: [] };
+  }
   let running = await hashLeaf(leafData, domainSep);
   const trace: VerifyStep[] = [];
 
@@ -92,7 +96,7 @@ export async function verifyProof(
     trace.push({
       index: i,
       inputHex,
-      siblingHex: step.siblingHex,
+      siblingHex: bytesToHex(step.siblingHash),
       side: step.side,
       outputHex: bytesToHex(running),
     });
@@ -100,9 +104,9 @@ export async function verifyProof(
 
   const computedRootHex = bytesToHex(running);
   return {
-    ok: computedRootHex === expectedRootHex.toLowerCase(),
+    ok: computedRootHex === rootHex,
     computedRootHex,
-    expectedRootHex: expectedRootHex.toLowerCase(),
+    expectedRootHex: rootHex,
     steps: trace,
   };
 }
