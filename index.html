@@ -181,7 +181,7 @@
     <!-- 1. What is a Merkle tree -->
     <section class="card" aria-labelledby="s-what">
       <h2 id="s-what">1 · What is a Merkle Tree?</h2>
-      <p>A <strong>Merkle tree</strong> is a binary tree of hashes. Each <em>leaf</em> holds the hash of one data block; each <em>internal node</em> holds the hash of its two children concatenated. The single hash at the top — the <strong data-term="merkle-root">root</strong> — commits to every leaf at once: change any byte of any block and the root changes.</p>
+      <p>A <strong>Merkle tree</strong> is a binary tree of hashes. Each <em>leaf</em> holds the hash of one data block; each <em>internal node</em> holds the hash of its two children concatenated. The single hash at the top — the <strong data-term="merkle-root">root</strong> — commits to every leaf in order. Changing a byte is expected to change the root. Finding a change that preserves a given root would defeat the hash assumptions behind the tree.</p>
       <p>This demo uses real <strong>SHA-256</strong> via the browser's WebCrypto API, with <a href="https://www.rfc-editor.org/rfc/rfc6962#section-2.1" target="_blank" rel="noopener noreferrer">RFC 6962</a> <span data-term="domain-separation">domain separation</span>:</p>
       <ul class="formula-list">
         <li><code>leaf hash = SHA-256(0x00 ∥ data)</code></li>
@@ -226,7 +226,7 @@
     <!-- 3. Proof generation -->
     <section class="card" aria-labelledby="s-proof">
       <h2 id="s-proof">3 · Generate a Proof</h2>
-      <p>An <strong>inclusion proof</strong> (audit path) is the minimal set of sibling hashes needed to recompute the root from one leaf. Pick a leaf below (or tap one in the tree above) to highlight its proof.</p>
+      <p>An <strong>inclusion proof</strong> (audit path) is the minimal set of sibling hashes needed to recompute the root from one leaf. Pick a leaf below (or tap one in the tree above) to highlight its proof. This classroom verifier checks membership along the supplied left/right path against the chosen root. Section 8 also checks position against a specified tree size. A proof can reveal the leaf and its path, and its root represents a particular snapshot.</p>
 
       <div class="select-row">
         <label for="leaf-select">Leaf to prove</label>
@@ -338,7 +338,7 @@
       </div>
       <div id="eff-build-out" class="eff-build-out"></div>
 
-      <p class="mt-hint">In the wild: a Bitcoin block with ~3,000 transactions (~1.5&nbsp;MB) needs a <strong>12-hash proof — 384 bytes</strong> — for an <span data-term="spv"><abbr title="Simplified Payment Verification">SPV</abbr></span> wallet to confirm a payment. Certificate Transparency logs hold <strong>billions</strong> of certificates and still have short inclusion proofs. The real entry in section 8 uses <strong>32 hashes = 1,024 bytes</strong>.</p>
+      <p class="mt-hint">In the wild: a Bitcoin block with ~3,000 transactions (~1.5&nbsp;MB) needs a <strong>12-hash proof — 384 bytes</strong> — for an <span data-term="spv"><abbr title="Simplified Payment Verification">SPV</abbr></span> wallet to confirm a payment. Certificate Transparency logs hold <strong>billions</strong> of certificates and still have short inclusion proofs. The real entry in section 8 uses <strong>32 sibling hashes = 1,024 bytes</strong>.</p>
 
       <div class="quiz-card"
         data-correct="a"
@@ -359,7 +359,7 @@
     <!-- 6. Security: second-preimage / domain separation -->
     <section class="card card--alert" aria-labelledby="s-sec">
       <h2 id="s-sec">6 · Security: Why the 0x00 / 0x01 Prefixes Matter</h2>
-      <p>Without domain separation, a leaf is hashed exactly like an internal node — so an attacker can take an internal node's two child hashes, glue them into a 64-byte "leaf", and prove inclusion of a leaf that <em>never existed</em>. This is the classic <strong data-term="second-preimage">second-preimage</strong> (leaf-node confusion) attack. RFC 6962's 0x00/0x01 prefixes put leaf and node hashes in separate spaces and shut it down.</p>
+      <p>Without domain separation, a leaf is hashed exactly like an internal node — so an attacker can take an internal node's two child hashes, glue them into a 64-byte "leaf", and prove inclusion of a leaf that <em>never existed</em>. This is the classic <strong data-term="second-preimage">second-preimage</strong> (leaf-node confusion) attack. RFC 6962's 0x00/0x01 prefixes give leaves and nodes distinct hash inputs. Reinterpreting the same bytes no longer works, and equal digests from distinct inputs would require a hash collision.</p>
 
       <div class="sec-controls">
         <label class="toggle">
@@ -388,8 +388,8 @@
 
       <div class="quiz-card"
         data-correct="c"
-        data-why-correct="Right. Because a leaf is 0x00-prefixed and a node is 0x01-prefixed, no leaf hash can ever equal a node hash, so an internal node can't be re-presented as a leaf."
-        data-why-wrong="Bigger hashes or more leaves don't help. The fix is structural: domain separation (0x00 for leaves, 0x01 for nodes) so the two hash spaces can never overlap.">
+        data-why-correct="Right. Leaves and nodes start with different input bytes. An equal digest would require breaking the hash assumption rather than reusing an identical input."
+        data-why-wrong="The fix is to prefix leaf and node inputs differently. Using a longer digest or adding leaves would leave the same-input ambiguity in place.">
         <h4>Self-check</h4>
         <fieldset class="quiz-fieldset">
           <legend>What actually prevents the second-preimage (leaf-as-node) forgery?</legend>
@@ -463,8 +463,8 @@
     <!-- 8. Verify a real Certificate Transparency entry -->
     <section class="card" aria-labelledby="s-ct">
       <h2 id="s-ct">8 · Verify a REAL Certificate Transparency Entry</h2>
-      <p>Everything so far used toy data. This section uses <strong>none</strong>. Below is a real entry from Google's Argon2026h1 CT log — a Let's Encrypt certificate that actually protects a real website — together with the real audit path the log served, pinned so it verifies offline forever. The verifier here is the <em>same RFC 6962 construction</em> you've been stepping through: <code>SHA-256(0x00 ∥ leaf)</code>, <code>SHA-256(0x01 ∥ L ∥ R)</code>.</p>
-      <p>One production difference: a real log doesn't send left/right flags with the proof. The verifier <em>derives</em> each side from the entry's index and the tree size by walking the index's bits (<a href="https://www.rfc-editor.org/rfc/rfc9162#section-2.1.3.2" target="_blank" rel="noopener noreferrer">RFC 9162 §2.1.3.2</a>) — expand the steps below to see the derived sides.</p>
+      <p>Everything so far used toy data. This section uses <strong>none</strong>. Below is a real entry from Google's Argon2026h1 CT log — a Let's Encrypt certificate that actually protects a real website — together with the real audit path the log served, pinned for offline verification against that historical snapshot. The verifier here is the <em>same RFC 6962 construction</em> you've been stepping through: <code>SHA-256(0x00 ∥ leaf)</code>, <code>SHA-256(0x01 ∥ L ∥ R)</code>.</p>
+      <p>One production difference: a real log doesn't send left/right flags with the proof. The verifier <em>derives</em> each side from the entry's index and the tree size by walking the tree shape (<a href="https://www.rfc-editor.org/rfc/rfc9162#section-2.1.3.2" target="_blank" rel="noopener noreferrer">RFC 9162 §2.1.3.2</a>) — expand the steps below to see the derived sides.</p>
 
       <div id="ct-facts"></div>
 
@@ -474,7 +474,7 @@
       </div>
       <div id="ct-status" class="mt-verdict" data-live></div>
       <div id="ct-output" class="sec-output"></div>
-      <p class="mt-hint">In production the verifier also checks the log's ECDSA signature over the tree head (the <span data-term="signed-tree-head">signed tree head</span>); here that head is pinned into the page instead. The tree had <strong>2,807,499,968</strong> certificates when fetched — and one flipped bit anywhere in this 1,033-byte certificate entry still breaks all 32 hashes above it.</p>
+      <p class="mt-hint">In production the verifier also checks the log's ECDSA signature over the tree head (the <span data-term="signed-tree-head">signed tree head</span>); here that head is pinned into the page instead. The tree had <strong>2,807,499,968</strong> certificates when fetched. The fixture includes 32 sibling hashes. Recomputing the root uses one additional hash for the leaf itself.</p>
     </section>
 
     <!-- 9. Real-world applications -->

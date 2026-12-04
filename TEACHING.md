@@ -17,7 +17,7 @@ This lab is designed to run as a guided 50-minute session or as self-paced homew
 | 25–30 | 5 | Efficiency slider to 2³⁰, then build a real 4,096-leaf tree. Anchor the numbers: a billion leaves → 30 hashes. |
 | 30–38 | 6 | Break it twice: domain-separation toggle (forgery accepted → rejected), then CVE-2012-2459. Emphasize both were *real* production failures. |
 | 38–46 | 7 | Consistency proofs. Use the tree diagram: the old prefix is shaded; the proof is just the marked subtree roots. Run all three attacks. Point out the honest limit: tampering *after* position m is invisible to that old root. |
-| 46–50 | 8, 10 | Verify the real CT entry — 2.8 billion certificates, 32 hashes, in the browser. Close with the recap table. |
+| 46–50 | 8, 10 | Verify the real CT entry — a 2.8-billion-entry snapshot and 32 sibling hashes, in the browser. Close with the recap table. |
 
 ## Discussion questions
 
@@ -36,7 +36,7 @@ This lab is designed to run as a guided 50-minute session or as self-paced homew
 | "The verifier needs the other leaves" | Only the leaf + sibling hashes; the other leaves never travel | §3–4 trace |
 | "The 0x00/0x01 prefixes are formatting" | Removing them enables a working forgery, live | §6 toggle |
 | "Consistency means nothing anywhere changed" | Only positions the *old root committed to* are protected | §7 honest-limit note |
-| "This demo is a simplification of the real thing" | The same code verifies a real CT entry against a real log root | §8 |
+| "This demo is a simplification of the real thing" | The pinned CT proof checks the entry index and tree size against a captured log root | §8 |
 | "Bitcoin's Merkle root should match this construction" | Double SHA-256, byte-reversed txids, no domain separation | §9 Bitcoin card |
 
 ## Homework extensions
@@ -51,5 +51,5 @@ This lab is designed to run as a guided 50-minute session or as self-paced homew
 - All hashing is real SHA-256 via WebCrypto; nothing is simulated.
 - Trees follow RFC 6962 exactly (domain separation, odd-node promotion); the insecure variants exist only inside the two clearly-labeled security demos.
 - Consistency generation follows RFC 6962 §2.1.2; verification follows RFC 9162 §2.1.4.2; index-based inclusion verification follows RFC 9162 §2.1.3.2.
-- The CT fixture in section 8 is pinned real data (log, tree size, root, entry, audit path) fetched 2026-07-11 from Google's Argon2026h1 log; it verifies offline forever.
+- The CT fixture in section 8 is pinned real data (log, tree size, root, entry, audit path) fetched 2026-07-11 from Google's Argon2026h1 log; it verifies offline against that historical root. An authenticated current tree head or a verified consistency proof is additional evidence.
 - The test suite includes fuzzing against an independently implemented recursive reference — see `tests/merkle.test.ts`.

@@ -1,9 +1,8 @@
 /**
- * ct.ts (UI) — Verify a REAL Certificate Transparency entry with the same code
- * path as everything else in the lab. The point for the learner: this is not a
- * toy construction that resembles the real thing — it IS the real thing. A
+ * ct.ts (UI) — Verify a Certificate Transparency entry with the same SHA-256
+ * prefixes as the tree builder and the index-aware RFC 9162 verifier. A
  * pinned entry from Google's Argon2026h1 log (2.8 billion certificates)
- * verifies here, offline, in 32 hashes.
+ * verifies here against the pinned root with a 32-sibling path.
  */
 
 import { bytesToHex, shortHex } from '../merkle/hash';
@@ -38,7 +37,7 @@ export function mountCT(): void {
 
     status.className = 'mt-verdict mt-verdict--step';
     status.innerHTML =
-      '<span class="mt-verdict-icon" aria-hidden="true">▸</span> Recomputing the root: 32 SHA-256 hashes…';
+      '<span class="mt-verdict-icon" aria-hidden="true">▸</span> Recomputing the root from the leaf and audit path…';
 
     const res = await verifyInclusionAtIndex(
       input,
@@ -53,7 +52,7 @@ export function mountCT(): void {
       status.innerHTML =
         '<span class="mt-verdict-icon" aria-hidden="true">✓</span> <strong>INCLUDED</strong> — ' +
         `this browser just proved a real certificate sits at position ${fmt(CT_FIXTURE.leafIndex)} ` +
-        `of a ${fmt(CT_FIXTURE.treeSize)}-certificate log, using ${path.length} hashes instead of the log's terabytes.`;
+        `in the pinned ${fmt(CT_FIXTURE.treeSize)}-certificate snapshot, using ${path.length} sibling hashes.`;
     } else {
       status.className = 'mt-verdict mt-verdict--bad';
       status.innerHTML =
@@ -62,17 +61,17 @@ export function mountCT(): void {
     }
 
     // Unlike the lab's own proofs, a CT audit path carries no left/right flags —
-    // the verifier DERIVES each side from the entry index (RFC 9162 §2.1.3.2).
+    // the verifier DERIVES each side from the entry index and tree size (RFC 9162 §2.1.3.2).
     const rows = res.steps
       .map(
         (s, i) =>
           `<li class="mt-step"><span class="mt-step-i">${i + 1}</span>` +
           `<div class="mt-step-body"><code class="mt-mono">${shortHex(s.siblingHex, 10, 10)}</code>` +
-          `<span class="mt-step-side mt-side--${s.side}">sibling on <strong>${s.side}</strong> (derived from index bit ${i})</span></div></li>`,
+          `<span class="mt-step-side mt-side--${s.side}">sibling on <strong>${s.side}</strong></span></div></li>`,
       )
       .join('');
     out.innerHTML =
-      `<details class="mt-bytes"><summary>show all ${res.steps.length} recompute steps (sides derived from the index, not sent)</summary>` +
+      `<details class="mt-bytes"><summary>show all ${res.steps.length} recompute steps (sides derived from index and size)</summary>` +
       `<ol class="mt-steps">${rows}</ol>` +
       `<p class="mt-hint">Recomputed root: <code class="mt-mono mt-wrap ${res.ok ? 'mt-ok' : 'mt-bad'}">${res.computedRootHex}</code></p>` +
       `</details>` +

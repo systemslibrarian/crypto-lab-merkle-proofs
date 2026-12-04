@@ -18,7 +18,7 @@ const GLOSSARY: Record<string, string> = {
   'collision-resistance':
     'The hardness of finding any two different inputs with the same hash.',
   'domain-separation':
-    'Tagging leaf inputs with 0x00 and node inputs with 0x01 so a leaf hash can never be mistaken for a node hash.',
+    'Tagging leaf inputs with 0x00 and node inputs with 0x01 so the two roles use distinct hash inputs.',
   spv:
     'Simplified Payment Verification — a light client that confirms a transaction is in a block using only a short Merkle proof.',
   'consistency-proof':

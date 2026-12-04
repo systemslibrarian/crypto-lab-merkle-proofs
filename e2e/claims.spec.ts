@@ -405,7 +405,7 @@ test('consistency tampers: rewrite, delete and reorder are each caught and each 
 // Section 8: the pinned real Certificate Transparency entry
 // ---------------------------------------------------------------------------
 
-test('CT: the pinned real log entry verifies in 32 hashes, and one flipped bit breaks it', async ({
+test('CT: the pinned real log entry verifies with 32 sibling hashes, and one flipped bit breaks it', async ({
   page,
 }) => {
   await open(page);
@@ -425,8 +425,9 @@ test('CT: the pinned real log entry verifies in 32 hashes, and one flipped bit b
   await expect(page.locator('#ct-status')).toContainText('INCLUDED', { timeout: 30_000 });
   await expect(page.locator('#ct-status')).toHaveClass(/mt-verdict--ok/);
   const okStatus = await flat(page, '#ct-status');
-  expect(okStatus).toContain(`using ${pathLen} hashes`);
+  expect(okStatus).toContain(`using ${pathLen} sibling hashes`);
   expect(okStatus).toContain(treeSize.toLocaleString('en-US'));
+  expect(okStatus).toContain('snapshot');
 
   await openDetails(page, '#ct-output');
   const okDetail = await flat(page, '#ct-output');

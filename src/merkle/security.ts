@@ -10,10 +10,9 @@
  * The audit path from N up to the root then verifies — "proving" inclusion of a
  * leaf that was never in the tree.
  *
- * DEFENSE (RFC 6962): prefix leaves with 0x00 and nodes with 0x01. Now
- * leafHash(x) = SHA-256(0x00 || x) can never equal nodeHash(A,B) = SHA-256(0x01 || A || B),
- * so the forged leaf no longer collides with any internal node. The attack fails
- * to even get off the ground.
+ * DEFENSE (RFC 6962): prefix leaves with 0x00 and nodes with 0x01.
+ * This gives the two roles distinct hash inputs. Making their digests match
+ * would require a SHA-256 collision rather than reinterpreting one input.
  *
  * This module is intentionally isolated and is only ever invoked from the
  * clearly-labeled "Security" panel; it is never on the default tree-building path.
