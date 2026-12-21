@@ -2,16 +2,18 @@
   "name": "crypto-lab-merkle-proofs",
   "private": true,
   "version": "1.0.0",
-  "description": "Interactive Merkle tree demo — build trees, generate inclusion proofs, and verify them with real SHA-256 (RFC 6962 domain separation). No backend.",
+  "description": "Interactive Merkle tree demo \u2014 build trees, generate inclusion proofs, and verify them with real SHA-256 (RFC 6962 domain separation). No backend.",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run test:publish-request && tsc --noEmit && vite build",
+    "build": "npm run reading:check && npm run test:publish-request && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:a11y": "playwright test",
     "deploy": "gh workflow run pages.yml --repo systemslibrarian/crypto-lab-merkle-proofs --ref main",
-    "test:publish-request": "node --test tests/publish-request.node.mjs"
+    "test:publish-request": "node --test tests/publish-request.node.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
