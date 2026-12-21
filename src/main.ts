@@ -18,6 +18,7 @@ import { mountCT } from './ui/ct';
 import { mountLearn } from './ui/learn';
 import { copyText } from './ui/dom';
 import { toast } from './ui/toast';
+import { mountMerkleProofsChallenge } from './student-challenge';
 
 async function renderIntroDiagram(): Promise<void> {
   const el = document.getElementById('intro-diagram');
@@ -40,6 +41,21 @@ function activateLiveRegions(): void {
   }
 }
 
+function mountChallenge(): void {
+  const challenge = document.getElementById('challenge');
+  if (!challenge) return;
+  mountMerkleProofsChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openOldLinks();
+  window.addEventListener('hashchange', openOldLinks);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   void renderIntroDiagram();
   mountExplorer();
@@ -49,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
   mountTrust();
   mountCT();
   mountLearn();
+  mountChallenge();
   // Let the synchronous initial renders settle, then make the regions live.
   setTimeout(activateLiveRegions, 0);
 

@@ -1,0 +1,226 @@
+{
+  "recordedAt": "2026-12-22T00:53:48.249Z",
+  "testFile": "tests/same-root.test.ts",
+  "sourceSha256": "d92de675bc1854eacccb10375d4e76b58472e19baf3e2723dc4f3a2fbfd78e3b",
+  "baselineArtifactSha256": "dc6e1219f8d8a32d01170f60f132b553172f6e41e704db1f6a475571ed73ea59",
+  "restoredArtifactSha256": "dc6e1219f8d8a32d01170f60f132b553172f6e41e704db1f6a475571ed73ea59",
+  "mutations": [
+    {
+      "name": "a changed leaf does not make a different list",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "c500d5e604107ae2d3053bdd353a277bde79093aef07e2ab5a3857c7d272f498",
+      "failedTest": "needs a different list, one duplication root and two promotion roots, each on its own"
+    },
+    {
+      "name": "the same leaves in a new list count as different",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "32591a2720b69ace3c9c85028f2b76d60d3bb809788d51aaa63b0c21aafb567e",
+      "failedTest": "needs a different list, one duplication root and two promotion roots, each on its own"
+    },
+    {
+      "name": "any two duplication roots count as the same",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "52b3218c8519975d3d4802d8b186ca35aa0d6767e7edc24ce609feaf4d075283",
+      "failedTest": "needs a different list, one duplication root and two promotion roots, each on its own"
+    },
+    {
+      "name": "any two promotion roots count as different",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "fe5eb794f127051d9e17abe88014e78b1d75e020b2edf7d5fd24a90d9bf00d9e",
+      "failedTest": "needs a different list, one duplication root and two promotion roots, each on its own"
+    },
+    {
+      "name": "the different list is dropped from the win",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "2e2044b0843559bde7a4d4bd35c9df11ab95e1f502e4e3d38ff3c308e16bc35b",
+      "failedTest": "needs a different list, one duplication root and two promotion roots, each on its own"
+    },
+    {
+      "name": "the duplication root is dropped from the win",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "d5df44b5930dab60bba75655cfddb8e3db598c64bd058c334ea36f787b5bb32b",
+      "failedTest": "needs a different list, one duplication root and two promotion roots, each on its own"
+    },
+    {
+      "name": "the promotion roots are dropped from the win",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "4de22d708b2e01ca25f25c36e13497551a614f976a1f8fdcf4def5016bbcc310",
+      "failedTest": "needs a different list, one duplication root and two promotion roots, each on its own"
+    },
+    {
+      "name": "every answer wins",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "714d3f7228bb3223c8c58a51c00cd5b924da60a80090a14163707723ca701277",
+      "failedTest": "is won in every fresh game by copying the leaves below the lone node, and never by the control"
+    },
+    {
+      "name": "the weak tree makes no copies",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "b5fbd19606b0bc3b841106f6c8a8886f4d519d68760d5099eee73de086061610",
+      "failedTest": "agrees with the published RFC 6962 roots and with the OpenSSL roots under both rules"
+    },
+    {
+      "name": "the fixed tree also makes copies",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "b6e3e130a1a5b6886719c132ea22bdbec605ca20a1fc2b7300b3716c9d2087e7",
+      "failedTest": "agrees with the published RFC 6962 roots and with the OpenSSL roots under both rules"
+    },
+    {
+      "name": "both trees lose the 0x00 and 0x01 prefixes",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "bdf0b89177999ecf85aa40c0a2e1b5c6617d175f187827cf11e695009dde7d00",
+      "failedTest": "agrees with the published RFC 6962 roots and with the OpenSSL roots under both rules"
+    },
+    {
+      "name": "every list has three leaves",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "f062cc2327ba40b9fc4d3fb14b212d113069c1f9ea3de541952d81d849bead86",
+      "failedTest": "draws every size equally often and makes every leaf new"
+    },
+    {
+      "name": "some sizes come up more often than others",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "38d804f10721190a81b927bab4d9585fda6154309ee386988d63a8073f4b661c",
+      "failedTest": "draws every size equally often and makes every leaf new"
+    },
+    {
+      "name": "every game has the same leaves",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "7d436d5dc7adb42d01986d04fe94184e34216820352f55fa007575a103d95e4b",
+      "failedTest": "draws every size equally often and makes every leaf new"
+    },
+    {
+      "name": "only sizes for which the last leaf is enough",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "0324fa901579096fa31d5d3558cc01684cd7fc9ce7affff2c66fe29b3e03300b",
+      "failedTest": "pins the sizes, the limits and the two values that info() gives"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "d90724f092cce556ada332427f920c02947b0d5bade096a2e0fd95f74ef9f5d8",
+      "failedTest": "pins the sizes, the limits and the two values that info() gives"
+    },
+    {
+      "name": "a longer list than the page says",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "9f4c1dbc37fe6164d649d0c01b1746aaec9e62271e4e2818e7deb7e406e99feb",
+      "failedTest": "pins the sizes, the limits and the two values that info() gives"
+    },
+    {
+      "name": "info() gives the root of the fixed tree",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "1eb9705879f9a0aa749d7be8ec881cc8781ffe6f3c291340f28a89f1293fc61b",
+      "failedTest": "pins the sizes, the limits and the two values that info() gives"
+    },
+    {
+      "name": "info() withholds the last leaf",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "dbf91579b9e267b07d67cf6f7bf58f9a3ac95f561d526e22c0202d7a95a9e2cc",
+      "failedTest": "pins the sizes, the limits and the two values that info() gives"
+    },
+    {
+      "name": "the first leaf is number 0",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "9bc68f66b7eba6ff85995fd5389a002ab21060c4f6f44011e77efcf182cdd643",
+      "failedTest": "draws every size equally often and makes every leaf new"
+    },
+    {
+      "name": "a leaf has one random byte instead of two",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "b8bd4dc33262c7b539d72c116937fbdeb937c1aa6383b12fa5a05db8e1634030",
+      "failedTest": "draws every size equally often and makes every leaf new"
+    },
+    {
+      "name": "one call more than the limit",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "77662c72fffd207f3138a6e575cd789e3f9cbaadb5d166b6c2124620b681f396",
+      "failedTest": "stops the game on a wrong return type, a list that is too long, an argument to info() or too many calls"
+    },
+    {
+      "name": "one leaf more than the limit",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "098c2d6b8bd9109fc68f44950caa21c259e86c9a5090b934ac9ab6e30615acaa",
+      "failedTest": "stops the game on a wrong return type, a list that is too long, an argument to info() or too many calls"
+    },
+    {
+      "name": "an empty list is accepted",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "7ff4480984792c0d04aaa6c0c8a5231945622a64f7073366abb1b99eab8adbf4",
+      "failedTest": "stops the game on a wrong return type, a list that is too long, an argument to info() or too many calls"
+    },
+    {
+      "name": "one text is read as a list of letters",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "e234bfecbbd4109f1d85bc960507a862214a587cc94ecd54a33591de9a25750a",
+      "failedTest": "stops the game on a wrong return type, a list that is too long, an argument to info() or too many calls"
+    },
+    {
+      "name": "bytes are turned into text silently",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "aaf81c735c58b17f715baa8779490420959a291cb228be2e0b78359470594a38",
+      "failedTest": "stops the game on a wrong return type, a list that is too long, an argument to info() or too many calls"
+    },
+    {
+      "name": "a list inside the list is turned into text silently",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "894cb28ddac78e40a286a7784b54cad22ff8e9b2fd71f73b21016539f77c4df2",
+      "failedTest": "stops the game on a wrong return type, a list that is too long, an argument to info() or too many calls"
+    },
+    {
+      "name": "a number is turned into text silently",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "67a50c6ff830a1bba7af608be9f80a0131ef94b61e68f318a64b852792818d8d",
+      "failedTest": "stops the game on a wrong return type, a list that is too long, an argument to info() or too many calls"
+    },
+    {
+      "name": "an argument to info() is ignored",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "cab2d1980d850cdffa93d919782bac194409f83ea6cbce1bda717b76acb428aa",
+      "failedTest": "stops the game on a wrong return type, a list that is too long, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() without an argument is refused",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "a32af5fd180c1cfdf4ee959d5df9cd23b49b033adea40c9f55d4615425aa2fa1",
+      "failedTest": "pins the sizes, the limits and the two values that info() gives"
+    },
+    {
+      "name": "a leaf that the given list does not have is not named",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "155a3e066521cfae8e8da06e3b8a964c1af406907872251bc2bc8a4b71dc6894",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the two promotion roots change places in the message",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "3706000ba7cf092ce3e4a65891fe141fde044517c25a4a4a62c496efa237df31",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the returned given list is explained as a problem with the promotion rule",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "3fc3fa9c4e54b4ed5b0e21e0baceebe7956dc36ead1aead84ce63402f9e35c60",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record holds the given list twice",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "22f3273d56c0f7b696c9a3cd5601cc0c710bfe058797d3e1cf03d73a29013239",
+      "failedTest": "records both lists and all four roots with the result"
+    },
+    {
+      "name": "the record holds the returned list twice",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "01d087cbb6ad9f534b5091123e11b0f5baccc8bf2ec0541dd0138100e825e6c2",
+      "failedTest": "records both lists and all four roots with the result"
+    },
+    {
+      "name": "the record shows a duplication root as the promotion root",
+      "file": "src/challenge/same-root.ts",
+      "artifactSha256": "1cdc07e829acc13b0aaabb966beefb460967d639ae0f944d25baffda93107728",
+      "failedTest": "records both lists and all four roots with the result"
+    }
+  ],
+  "allKilled": true
+}

@@ -386,4 +386,17 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#eff-slider').fill('12');
   await expect(page.locator('#eff-readout')).not.toBeEmpty();
   await scan(page, `${theme} / proof-size efficiency`);
+
+  // The Challenge: every folded part open, once with a finished batch and once with a
+  // run that stopped on an error.
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scan(page, `${theme} / Challenge result`);
+  await page.locator('#student-code').fill('def build_input(oracle) -> list[str]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scan(page, `${theme} / Challenge error`);
 }

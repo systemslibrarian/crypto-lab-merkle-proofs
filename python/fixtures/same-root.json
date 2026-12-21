@@ -1,0 +1,108 @@
+{
+  "source": "published_leaves_hex and published_promotion_roots are the test values of the public Certificate Transparency code: github.com/transparency-dev/merkle, testonly/constants.go, and github.com/google/certificate-transparency, cpp/merkletree/merkle_tree_test.cc. Root number n belongs to the first n leaves and follows RFC 6962, section 2.1. Each case takes the first \"size\" texts of \"leaves\" as the given list. The answer adds the last \"copies\" texts once more. The other list adds only the last text once more.",
+  "computed_with": "OpenSSL 3.0.13: one call of \"openssl dgst -sha256 -binary\" for each different leaf and node. The same commands reproduce all 8 published roots. For the duplication rule, all copies were first written out until the number of leaves was a power of two. No code of this lab or of this kit was used.",
+  "published_leaves_hex": [
+    "",
+    "00",
+    "10",
+    "2021",
+    "3031",
+    "40414243",
+    "5051525354555657",
+    "606162636465666768696a6b6c6d6e6f"
+  ],
+  "published_promotion_roots": [
+    "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "fac54203e7cc696cf0dfcb42c92a1d9dbaf70ad9e621f4bd8d98662f00e3c125",
+    "aeb6bcfe274b70a14fb067a5e5578264db0fa9b51af5e0ba159158f329e06e77",
+    "d37ee418976dd95753c1c73862b9398fa2a2cf9b4ff0fdfe8b30cd95209614b7",
+    "4e3bbb1f7b478dcfe71fb631631519a3bca12c9aefca1612bfce4c13a86264d4",
+    "76e67dadbcdf1e10e1b74ddc608abd2f98dfb16fbce75277b5232a127f2087ef",
+    "ddb89be403809e325750d3d263cd78929c2942b7942a34b77e122c9594a74c8c",
+    "5dc9da79a70659a9ad559cb701ded9a2ab9d823aad2f4960cfe370eff4604328"
+  ],
+  "leaves": ["tx-1", "tx-2", "tx-3", "tx-4", "tx-5", "tx-6", "tx-7", "tx-8", "tx-9", "tx-10", "tx-11", "tx-12", "tx-13", "tx-14", "tx-15", "tx-16", "tx-17", "tx-18", "tx-19", "tx-20", "tx-21", "tx-22", "tx-23", "tx-24", "tx-25", "tx-26", "tx-27", "tx-28"],
+  "cases": [
+    {
+      "size": 3,
+      "copies": 1,
+      "given_duplication_root": "336271556cb3047929d01a0e3e0434388aa4d146817f34ea0ec36e508e3c6833",
+      "answer_duplication_root": "336271556cb3047929d01a0e3e0434388aa4d146817f34ea0ec36e508e3c6833",
+      "last_leaf_only_duplication_root": "336271556cb3047929d01a0e3e0434388aa4d146817f34ea0ec36e508e3c6833",
+      "given_promotion_root": "ae3ed229d2db10fec06f0b331a308814f16b6b89e3eba517a130fb2ce24f27b8",
+      "answer_promotion_root": "336271556cb3047929d01a0e3e0434388aa4d146817f34ea0ec36e508e3c6833"
+    },
+    {
+      "size": 5,
+      "copies": 1,
+      "given_duplication_root": "aea725184d823a627df1bf2fef26ea384b0fbab3bdd78b06fd1025c3ecb0c836",
+      "answer_duplication_root": "aea725184d823a627df1bf2fef26ea384b0fbab3bdd78b06fd1025c3ecb0c836",
+      "last_leaf_only_duplication_root": "aea725184d823a627df1bf2fef26ea384b0fbab3bdd78b06fd1025c3ecb0c836",
+      "given_promotion_root": "1f59ba282fd75ea43100897c81580ebafda89fe6106c880a592754b073072e88",
+      "answer_promotion_root": "57e2931271f5ee555ca8a4e2136ce2b13c8fe5fe6b20cde36470563b9c5c041b"
+    },
+    {
+      "size": 6,
+      "copies": 2,
+      "given_duplication_root": "b84cb60423e24a6f881c1fb031cd4f74b45caffca81a8a070fa3b749ea80bcd4",
+      "answer_duplication_root": "b84cb60423e24a6f881c1fb031cd4f74b45caffca81a8a070fa3b749ea80bcd4",
+      "last_leaf_only_duplication_root": "2e25728330f0bab162f1dc20810ed3d99ad90555b41c22ab2decb3dcbf280288",
+      "given_promotion_root": "b4824d550449af0d55f4e9533bb6796e3b1c389ab1bd790c9a935fea53d5cfeb",
+      "answer_promotion_root": "b84cb60423e24a6f881c1fb031cd4f74b45caffca81a8a070fa3b749ea80bcd4"
+    },
+    {
+      "size": 7,
+      "copies": 1,
+      "given_duplication_root": "b2b6ceea4f99c0933b963db2157260d53565952fef02f89969bb6cb367a07e71",
+      "answer_duplication_root": "b2b6ceea4f99c0933b963db2157260d53565952fef02f89969bb6cb367a07e71",
+      "last_leaf_only_duplication_root": "b2b6ceea4f99c0933b963db2157260d53565952fef02f89969bb6cb367a07e71",
+      "given_promotion_root": "07fb4daa78aaf945c6210838fa7058f0036fa6eb7b954f13a20f794e5cd47e1b",
+      "answer_promotion_root": "b2b6ceea4f99c0933b963db2157260d53565952fef02f89969bb6cb367a07e71"
+    },
+    {
+      "size": 10,
+      "copies": 2,
+      "given_duplication_root": "6b6550f929bc541a3b51207f01d0aa18c27378628caa77b5d9feb859cc8e93a9",
+      "answer_duplication_root": "6b6550f929bc541a3b51207f01d0aa18c27378628caa77b5d9feb859cc8e93a9",
+      "last_leaf_only_duplication_root": "de8ce0797ee95b8c317879194c53ed6df8139f25c94b68687bbf8b7007c5886d",
+      "given_promotion_root": "f4797544721c64241b4dc25b159c1e41794c93b789d2a22fab17d7a2bb7291a2",
+      "answer_promotion_root": "3f84b9148f55fc6d93a685c85b698092da239c46e94ae731cae8d88500b24b7d"
+    },
+    {
+      "size": 12,
+      "copies": 4,
+      "given_duplication_root": "4a6321cff844ad62d0410c8c9fa5e20cb820659ab623c848198fecb117c0544a",
+      "answer_duplication_root": "4a6321cff844ad62d0410c8c9fa5e20cb820659ab623c848198fecb117c0544a",
+      "last_leaf_only_duplication_root": "2e6e200107974fc8af56338aedb20c0194c2674173e1c5c7ee12a4c323793ee3",
+      "given_promotion_root": "80cb6e3cf10d8258ae0af0fa25ca95deddb02d52f01fde5b2cba43e42ef0b9c9",
+      "answer_promotion_root": "4a6321cff844ad62d0410c8c9fa5e20cb820659ab623c848198fecb117c0544a"
+    },
+    {
+      "size": 14,
+      "copies": 2,
+      "given_duplication_root": "d16dfef2d846c8756f451504e44a1c8f82235d0a897b257ddd5ba1f2966bf924",
+      "answer_duplication_root": "d16dfef2d846c8756f451504e44a1c8f82235d0a897b257ddd5ba1f2966bf924",
+      "last_leaf_only_duplication_root": "91727845f0f49d0f06d15bcdea49efec58f4025e068354d747d92288fe80252c",
+      "given_promotion_root": "be3a850d52f52bd6cdab46b7937adb966b66e5a25bc088b81b03432edb6f8164",
+      "answer_promotion_root": "d16dfef2d846c8756f451504e44a1c8f82235d0a897b257ddd5ba1f2966bf924"
+    },
+    {
+      "size": 20,
+      "copies": 4,
+      "given_duplication_root": "35d5844cd6ba372d3bafd63e85428cc6afa926d40f93452ce0f97e8c4778e3a9",
+      "answer_duplication_root": "35d5844cd6ba372d3bafd63e85428cc6afa926d40f93452ce0f97e8c4778e3a9",
+      "last_leaf_only_duplication_root": "297c2d483a5cfb31f9b8b0c13d55dd67795e4be0b8792354771760c6fa496029",
+      "given_promotion_root": "4f4866626f42196a3c4b645833812a8ab9f0775abfd768eee02dfd99971bff29",
+      "answer_promotion_root": "77060633bff8a19ceacb2bcb8037b2574ed385b13c4ede768d5cb66891140e29"
+    },
+    {
+      "size": 28,
+      "copies": 4,
+      "given_duplication_root": "c02edcae7c77348200294cb853572e4528d170380204a98aa092fdbda70751be",
+      "answer_duplication_root": "c02edcae7c77348200294cb853572e4528d170380204a98aa092fdbda70751be",
+      "last_leaf_only_duplication_root": "66037632b7aa4fb5c9a07116b3b4c9564a10f9e759df54e2710c80c40e3f0a6a",
+      "given_promotion_root": "0b07f74589a3f207bd931f25cb1354ee0cccb3fab78702b911db59a60ad4070b",
+      "answer_promotion_root": "c02edcae7c77348200294cb853572e4528d170380204a98aa092fdbda70751be"
+    }
+  ]
+}

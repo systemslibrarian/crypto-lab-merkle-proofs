@@ -49,7 +49,7 @@ This lab is designed to run as a guided 50-minute session or as self-paced homew
 ## Fidelity notes
 
 - All hashing is real SHA-256 via WebCrypto; nothing is simulated.
-- Trees follow RFC 6962 exactly (domain separation, odd-node promotion); the insecure variants exist only inside the two clearly-labeled security demos.
+- Trees follow RFC 6962 exactly (domain separation, odd-node promotion); the insecure variants exist only inside the two clearly-labeled security demos and the Challenge.
 - Consistency generation follows RFC 6962 §2.1.2; verification follows RFC 9162 §2.1.4.2; index-based inclusion verification follows RFC 9162 §2.1.3.2.
 - The CT fixture in section 8 is pinned real data (log, tree size, root, entry, audit path) fetched 2026-07-11 from Google's Argon2026h1 log; it verifies offline against that historical root. An authenticated current tree head or a verified consistency proof is additional evidence.
 - The test suite includes fuzzing against an independently implemented recursive reference — see `tests/merkle.test.ts`.

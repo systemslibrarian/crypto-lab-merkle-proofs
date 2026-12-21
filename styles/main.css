@@ -174,7 +174,7 @@ a { color: var(--accent-text); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
 
 /* ---------- Builder ---------- */
-.builder-controls { display: grid; gap: 0.6rem; margin: 0.8rem 0; }
+.builder-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin: 0.8rem 0; }
 .leaf-add-row { display: flex; gap: 0.5rem; }
 .leaf-add-row input { flex: 1; min-width: 0; }
 input[type="text"], select {
@@ -474,6 +474,52 @@ input[type="text"]:focus-visible, select:focus-visible { border-color: var(--acc
   .mt-eff-table th { width: auto; }
   .mt-recap-table tbody th { width: auto; }
 }
+
+/* ---------- Student Challenge (the shared panel brings its own stylesheet) ---------- */
+main > .challenge-callout { background: var(--accent-subtle); border-radius: var(--radius-sm); }
+main > .challenge-callout a { color: var(--accent-text); font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colors and fonts. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: #04211a;
+  --student-bg: var(--code-bg);
+  --student-bg-raised: var(--bg-input);
+  --student-surface: var(--bg-card);
+  --student-surface-2: var(--bg-elev);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-muted);
+  --student-neutral-bg: var(--bg-elev);
+  --student-ok: var(--ok);
+  --student-ok-bg: var(--ok-bg);
+  --student-ok-ink: var(--text);
+  --student-warning: var(--amber);
+  --student-warning-bg: var(--amber-bg);
+  --student-alarm: var(--bad);
+  --student-alarm-bg: var(--bad-bg);
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--font-mono);
+  --student-display: var(--font-sans);
+  /* The same width, padding and frame as the cards above. */
+  width: calc(100% - 2 * clamp(0.75rem, 3vw, 1.5rem));
+  max-width: 872px;
+  margin: 0 auto 1.1rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-family: var(--font-sans);
+  scroll-margin-top: 5rem;
+}
+/* The reset at the top of this file removes the space that the shared panel expects here. */
+#challenge .challenge-goal { margin: 0.6rem 0 0.4rem; }
+#challenge .student-worked > .student-reference-code { margin: 0.9rem 0; }
+#challenge .student-worked > .action-btn + p { margin-top: 0.6rem; }
 
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
