@@ -56,7 +56,31 @@ function mountChallenge(): void {
   window.addEventListener('hashchange', openOldLinks);
 }
 
+/**
+ * The exhibit strip links to every numbered section and to the Challenge. Mark the link of the part being read with
+ * aria-current: a part is current from the moment its top reaches the line just under the sticky top bar. Above the
+ * first section, where the strip itself is in view, the mark stays on the part that was read last.
+ */
+function mountExhibitStrip(): void {
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('nav.exhibit-strip a.exhibit-strip-item')];
+  const parts = links.map((link) => document.getElementById(link.hash.slice(1))?.closest('section') ?? null);
+  const markCurrent = (): void => {
+    let current = -1;
+    parts.forEach((part, i) => {
+      if (part && part.getBoundingClientRect().top <= 100) current = i;
+    });
+    if (current < 0) return;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  markCurrent();
+  window.addEventListener('scroll', markCurrent, { passive: true });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  mountExhibitStrip();
   void renderIntroDiagram();
   mountExplorer();
   mountEfficiency();
