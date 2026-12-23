@@ -1,11 +1,43 @@
 [
   {
+    "label": "Original Merkle tree paper",
+    "citation": "R. C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO ’87, pp. 369–378, Springer, 1988.",
+    "doi": "10.1007/3-540-48184-2_32",
+    "catalogId": "CL10143",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that introduced the hash tree, as part of a signature scheme built from a conventional encryption function: many values are authenticated under one root by a path of sibling hashes, the inclusion proof that sections 3 and 4 generate and verify."
+  },
+  {
     "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013.",
     "doi": "10.17487/RFC6962",
     "catalogId": "CL30825",
     "checkedUtc": "2026-12-21",
     "label": "Certificate Transparency tree format",
     "note": "The published reference for the domain-separated leaf and node encodings."
+  },
+  {
+    "label": "Certificate Transparency version 2.0",
+    "citation": "B. Laurie, E. Messeri, R. Stradling. Certificate Transparency Version 2.0. RFC 9162, 2021.",
+    "doi": "10.17487/RFC9162",
+    "catalogId": "CL30835",
+    "checkedUtc": "2026-12-23",
+    "note": "Obsoletes RFC 6962 and gives the index-based algorithms for verifying inclusion and consistency proofs that this lab runs in sections 4, 7 and 8, including against the real log entry."
+  },
+  {
+    "label": "Security analysis of Certificate Transparency logs",
+    "citation": "B. Dowling, F. Günther, U. Herath, D. Stebila. Secure Logging Schemes and Certificate Transparency. Computer Security – ESORICS 2016, pp. 140–158, Springer, 2016.",
+    "doi": "10.1007/978-3-319-45741-3_8",
+    "catalogId": "CL10126",
+    "checkedUtc": "2026-12-23",
+    "note": "Defines security for public logs such as Certificate Transparency and analyses CT's Merkle-tree log, whose inclusion and consistency proofs are the two proofs of sections 4 and 7 and the defence against the history rewrites that section 7 attempts."
+  },
+  {
+    "label": "Leaf hashing and position binding",
+    "citation": "T. Coratger, D. Khovratovich, B. Mennink, B. Wagner. The Billion Dollar Merkle Tree. Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS ’26), pp. 3070–3084, 2026.",
+    "doi": "10.1145/3830454.3832730",
+    "catalogId": "CL5842",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses a widely deployed Merkle tree whose two-to-one node function is not collision-resistant and proves that hashing the data before it becomes a leaf still makes the tree position-binding, so one position cannot be opened to two values: a research view of section 6's lesson that the leaf and node hashing rules decide what an inclusion proof guarantees."
   },
   {
     "label": "SHA-256 hash function",

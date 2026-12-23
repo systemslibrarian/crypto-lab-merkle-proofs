@@ -124,9 +124,26 @@ See **[TEACHING.md](TEACHING.md)** for an instructor guide: a 50-minute lesson f
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original Merkle tree paper.** R. C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO ’87, pp. 369–378, Springer, 1988. [doi:10.1007/3-540-48184-2_32](https://doi.org/10.1007/3-540-48184-2_32). The paper that introduced the hash tree, as part of a signature scheme built from a conventional encryption function: many values are authenticated under one root by a path of sibling hashes, the inclusion proof that sections 3 and 4 generate and verify.
 - **Certificate Transparency tree format.** B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013. [doi:10.17487/RFC6962](https://doi.org/10.17487/RFC6962). The published reference for the domain-separated leaf and node encodings.
+- **Certificate Transparency version 2.0.** B. Laurie, E. Messeri, R. Stradling. Certificate Transparency Version 2.0. RFC 9162, 2021. [doi:10.17487/RFC9162](https://doi.org/10.17487/RFC9162). Obsoletes RFC 6962 and gives the index-based algorithms for verifying inclusion and consistency proofs that this lab runs in sections 4, 7 and 8, including against the real log entry.
+- **Security analysis of Certificate Transparency logs.** B. Dowling, F. Günther, U. Herath, D. Stebila. Secure Logging Schemes and Certificate Transparency. Computer Security – ESORICS 2016, pp. 140–158, Springer, 2016. [doi:10.1007/978-3-319-45741-3_8](https://doi.org/10.1007/978-3-319-45741-3_8). Defines security for public logs such as Certificate Transparency and analyses CT's Merkle-tree log, whose inclusion and consistency proofs are the two proofs of sections 4 and 7 and the defence against the history rewrites that section 7 attempts.
+- **Leaf hashing and position binding.** T. Coratger, D. Khovratovich, B. Mennink, B. Wagner. The Billion Dollar Merkle Tree. Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS ’26), pp. 3070–3084, 2026. [doi:10.1145/3830454.3832730](https://doi.org/10.1145/3830454.3832730). Analyses a widely deployed Merkle tree whose two-to-one node function is not collision-resistant and proves that hashing the data before it becomes a leaf still makes the tree position-binding, so one position cannot be opened to two values: a research view of section 6's lesson that the leaf and node hashing rules decide what an inclusion proof guarantees.
 - **SHA-256 hash function.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining hash standard for the tree digests.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+- [LMS/XMSS](https://systemslibrarian.github.io/crypto-lab-lms-xmss/)
+- [Accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

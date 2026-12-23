@@ -1,0 +1,6 @@
+[
+  { "id": "merkle-vault", "title": "Merkle Vault" },
+  { "id": "pki-chain", "title": "PKI Chain" },
+  { "id": "lms-xmss", "title": "LMS/XMSS" },
+  { "id": "accumulator", "title": "Accumulator" }
+]
