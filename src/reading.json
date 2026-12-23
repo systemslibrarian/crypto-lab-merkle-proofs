@@ -1,11 +1,11 @@
 [
   {
-    "label": "Original Merkle tree paper",
+    "label": "Merkle tree signature paper",
     "citation": "R. C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO ’87, pp. 369–378, Springer, 1988.",
     "doi": "10.1007/3-540-48184-2_32",
     "catalogId": "CL10143",
     "checkedUtc": "2026-12-23",
-    "note": "The paper that introduced the hash tree, as part of a signature scheme built from a conventional encryption function: many values are authenticated under one root by a path of sibling hashes, the inclusion proof that sections 3 and 4 generate and verify."
+    "note": "Merkle's published tree-authentication signature scheme, built from a conventional encryption function: many values are authenticated under one root by a path of sibling hashes, the inclusion proof that sections 3 and 4 generate and verify."
   },
   {
     "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013.",
@@ -21,7 +21,7 @@
     "doi": "10.17487/RFC9162",
     "catalogId": "CL30835",
     "checkedUtc": "2026-12-23",
-    "note": "Obsoletes RFC 6962 and gives the index-based algorithms for verifying inclusion and consistency proofs that this lab runs in sections 4, 7 and 8, including against the real log entry."
+    "note": "Obsoletes RFC 6962 and gives the verification algorithms this lab runs: the consistency check of section 7 and the index-based inclusion check of section 8, which derives each sibling's side from the entry's index and the tree size."
   },
   {
     "label": "Security analysis of Certificate Transparency logs",
