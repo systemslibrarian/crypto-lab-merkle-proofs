@@ -93,7 +93,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 ```
 
 - **88 unit tests**, 10 of them for the Challenge.
-- **11 tests for the Python kit**, which has its own separate Python version of both tree rules.
+- **18 tests for the Python kit**, which has its own separate Python version of both tree rules.
 - **28 browser tests**, 13 of them for the Challenge. The Challenge tests run the starter, the
   solution and several wrong programs with real Python in the page. They also check the finished
   panel for accessibility problems on a desktop, a phone and a small phone screen.
